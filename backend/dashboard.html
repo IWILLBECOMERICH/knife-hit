@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knife Hit — Backend Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px 30px;
+            border-bottom: 2px solid #ffd700;
+        }
+        .header h1 { font-size: 24px; color: #ffd700; }
+        .header p { font-size: 12px; color: #aaa; margin-top: 5px; }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: #1a1f3a;
+            border: 1px solid #2a3f5f;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.5);
+            border-color: #ffd700;
+        }
+        
+        .card-title { font-size: 14px; color: #ffd700; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .card-value { font-size: 32px; font-weight: bold; color: #fff; margin-bottom: 10px; }
+        .card-subtitle { font-size: 12px; color: #888; }
+        
+        .status-online { color: #4ade80; }
+        .status-offline { color: #ef4444; }
+        .status-pending { color: #facc15; }
+        .status-completed { color: #4ade80; }
+        
+        .list {
+            list-style: none;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a3f5f;
+            font-size: 12px;
+        }
+        .list-item:last-child { border-bottom: none; }
+        .list-item-label { color: #aaa; }
+        .list-item-value { color: #fff; font-weight: bold; }
+        
+        .grid-2 { grid-column: span 2; }
+        .grid-full { grid-column: span 3; }
+        
+        @media (max-width: 1200px) {
+            .container { grid-template-columns: 1fr 1fr; }
+            .grid-2, .grid-full { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .grid-2, .grid-full { grid-column: span 1; }
+        }
+        
+        .chart-container { height: 200px; background: #0a0e27; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #666; }
+        
+        .button-group { display: flex; gap: 10px; margin-top: 15px; }
+        .btn {
+            flex: 1;
+            padding: 8px 12px;
+            background: #2a5298;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .btn:hover { background: #3a62a8; box-shadow: 0 0 8px rgba(255, 215, 0, 0.3); }
+        .btn-danger { background: #7f1d1d; border-color: #ef4444; color: #ef4444; }
+        .btn-danger:hover { background: #991b1b; box-shadow: 0 0 8px rgba(239, 68, 68, 0.3); }
+        
+        .refresh-time { font-size: 10px; color: #666; margin-top: 10px; text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔪 Knife Hit — Backend Dashboard</h1>
+        <p>Real-time monitoring • Admin • Transações</p>
+    </div>
+    
+    <div class="container">
+        <!-- STATUS -->
+        <div class="card">
+            <div class="card-title">🟢 Backend Status</div>
+            <div class="card-value"><span class="status-online">Online</span></div>
+            <div class="card-subtitle">localhost:5000 / API v1</div>
+            <div class="refresh-time">Atualizado há 2s</div>
+        </div>
+        
+        <!-- USUARIOS -->
+        <div class="card">
+            <div class="card-title">👥 Usuários</div>
+            <div class="card-value">1,240</div>
+            <div class="card-subtitle">↑ 45 novos hoje</div>
+            <ul class="list">
+                <li class="list-item">
+                    <span class="list-item-label">Ativos (24h)</span>
+                    <span class="list-item-value">382</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">Guests</span>
+                    <span class="list-item-value">856</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">Registrados</span>
+                    <span class="list-item-value">384</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- MOEDAS -->
+        <div class="card">
+            <div class="card-title">💰 Moedas em Circulação</div>
+            <div class="card-value">54.8K</div>
+            <div class="card-subtitle">Total distribuído</div>
+            <ul class="list">
+                <li class="list-item">
+                    <span class="list-item-label">Média/user</span>
+                    <span class="list-item-value">44 coins</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">Distribuído hoje</span>
+                    <span class="list-item-value">2.1K</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- PIX TRANSAÇÕES -->
+        <div class="card grid-2">
+            <div class="card-title">💳 Transações Pix (últimas 24h)</div>
+            <ul class="list">
+                <li class="list-item">
+                    <span class="list-item-label"><span class="status-pending">⏳ Pendentes</span></span>
+                    <span class="list-item-value">12 • R$ 840,00</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label"><span class="status-completed">✓ Confirmadas</span></span>
+                    <span class="list-item-value">87 • R$ 6.285,00</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label"><span class="status-offline">✗ Falhadas</span></span>
+                    <span class="list-item-value">3 • R$ 210,00</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">Taxa média</span>
+                    <span class="list-item-value">2.8% (R$ 182)</span>
+                </li>
+            </ul>
+            <div class="button-group" style="margin-top: 15px;">
+                <button class="btn">Ver Todas</button>
+                <button class="btn btn-danger">Reembolsar</button>
+            </div>
+        </div>
+        
+        <!-- TOP PLAYERS -->
+        <div class="card">
+            <div class="card-title">🏆 Top 5 Players</div>
+            <ul class="list" style="font-size: 11px;">
+                <li class="list-item">
+                    <span class="list-item-label">1. filipe_gamer</span>
+                    <span class="list-item-value">12.8K 🔪</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">2. ninja_master</span>
+                    <span class="list-item-value">11.2K 🔪</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">3. blade_runner</span>
+                    <span class="list-item-value">9.6K 🔪</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">4. cut_pro</span>
+                    <span class="list-item-value">8.4K 🔪</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item-label">5. sharp_eye</span>
+                    <span class="list-item-value">7.9K 🔪</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- REVENUE -->
+        <div class="card grid-full">
+            <div class="card-title">📊 Revenue (últimas 7 dias)</div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 14px; color: #ffd700; font-weight: bold;">Seg</div>
+                    <div style="font-size: 20px; margin-top: 8px;">R$ 890</div>
+                    <div style="font-size: 10px; color: #666; margin-top: 4px;">↑ 12%</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 14px; color: #ffd700; font-weight: bold;">Ter</div>
+                    <div style="font-size: 20px; margin-top: 8px;">R$ 1,240</div>
+                    <div style="font-size: 10px; color: #666; margin-top: 4px;">↑ 18%</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 14px; color: #ffd700; font-weight: bold;">Qua</div>
+                    <div style="font-size: 20px; margin-top: 8px;">R$ 1,056</div>
+                    <div style="font-size: 10px; color: #666; margin-top: 4px;">↓ 5%</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 14px; color: #ffd700; font-weight: bold;">Total</div>
+                    <div style="font-size: 24px; margin-top: 8px; color: #4ade80;">R$ 9,842</div>
+                    <div style="font-size: 10px; color: #666; margin-top: 4px;">Semana</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Knife Hit — Jogue e Ganhe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --orange: #FF6B00;
+            --yellow: #FFD600;
+            --red: #FF2D2D;
+            --dark: #0D0D0D;
+            --card: #161616;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            background: rgba(13,13,13,0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+        .topbar .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            letter-spacing: 2px;
+            color: var(--yellow);
+        }
+        .topbar .logo span { color: var(--orange); }
+        .topbar .badge {
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 60px 24px 50px;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: 50%; transform: translateX(-50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,107,0,0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero .eyebrow {
+            display: inline-block;
+            background: rgba(255,214,0,0.12);
+            border: 1px solid rgba(255,214,0,0.3);
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(52px, 13vw, 90px);
+            line-height: 0.95;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .hero h1 .line1 { color: #fff; display: block; }
+        .hero h1 .line2 {
+            display: block;
+            background: linear-gradient(90deg, var(--orange), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .sub {
+            color: #888;
+            font-size: 16px;
+            margin: 18px auto 0;
+            max-width: 340px;
+            line-height: 1.5;
+        }
+        .hero .sub strong { color: #ccc; }
+
+        /* KNIFE ANIMATION */
+        .knife-wrap {
+            margin: 36px auto 0;
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        .knife-emoji {
+            font-size: 72px;
+            display: block;
+            text-align: center;
+            animation: stab 0.8s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+            filter: drop-shadow(0 0 20px rgba(255,107,0,0.6));
+        }
+        @keyframes stab {
+            0% { transform: rotate(-15deg) translateY(0); }
+            100% { transform: rotate(15deg) translateY(-10px); }
+        }
+        .glow-ring {
+            position: absolute;
+            bottom: -10px; left: 50%;
+            transform: translateX(-50%);
+            width: 80px; height: 16px;
+            background: radial-gradient(ellipse, rgba(255,107,0,0.5) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* CTA */
+        .cta-wrap {
+            text-align: center;
+            padding: 40px 24px 0;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--orange) 0%, #ff9a00 100%);
+            color: #000;
+            font-size: 20px;
+            font-weight: 900;
+            padding: 18px 52px;
+            border-radius: 50px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 40px rgba(255,107,0,0.45);
+            transition: transform 0.15s, box-shadow 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            animation: shine 2.5s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            60%,100% { left: 150%; }
+        }
+        .cta-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 56px rgba(255,107,0,0.65);
+        }
+        .cta-sub {
+            margin-top: 12px;
+            color: #555;
+            font-size: 13px;
+        }
+        .cta-sub span { color: #888; }
+
+        /* SOCIAL PROOF STRIP */
+        .proof-strip {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            padding: 40px 24px 0;
+        }
+        .proof-item {
+            text-align: center;
+        }
+        .proof-item .num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            background: linear-gradient(90deg, var(--orange), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        .proof-item .label {
+            font-size: 12px;
+            color: #555;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .proof-divider {
+            width: 1px;
+            background: #2a2a2a;
+            align-self: stretch;
+        }
+
+        /* HOW IT WORKS */
+        .section {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 56px 24px 0;
+        }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 32px;
+            color: #fff;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .step {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            position: relative;
+        }
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 44px;
+            width: 2px;
+            height: calc(100% - 12px);
+            background: linear-gradient(to bottom, var(--orange), transparent);
+        }
+        .step-num {
+            flex-shrink: 0;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(255,107,0,0.12);
+            border: 1.5px solid var(--orange);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            color: var(--orange);
+            position: relative;
+            z-index: 1;
+        }
+        .step-body {
+            padding-bottom: 32px;
+        }
+        .step-body h3 {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+        .step-body p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* PRIZES */
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 0;
+        }
+        .prize-card {
+            background: var(--card);
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 20px 16px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .prize-card:hover { border-color: var(--orange); }
+        .prize-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--orange), var(--yellow));
+        }
+        .prize-card.highlight {
+            border-color: var(--orange);
+            grid-column: span 2;
+        }
+        .prize-card .prize-icon { font-size: 32px; margin-bottom: 10px; }
+        .prize-card .prize-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px;
+            color: var(--yellow);
+            line-height: 1;
+        }
+        .prize-card .prize-label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .prize-card .prize-badge {
+            position: absolute;
+            top: 14px; right: 14px;
+            background: var(--red);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .testi {
+            background: var(--card);
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .testi .stars {
+            color: var(--yellow);
+            font-size: 13px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .testi .text {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+        .testi .author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .testi .avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), var(--yellow));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            color: #000;
+            flex-shrink: 0;
+        }
+        .testi .name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #888;
+        }
+        .testi .pix-confirm {
+            font-size: 11px;
+            color: #444;
+        }
+
+        /* URGENCY BAR */
+        .urgency {
+            margin: 56px 24px 0;
+            background: rgba(255,45,45,0.08);
+            border: 1px solid rgba(255,45,45,0.2);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+        .urgency .urg-title {
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--red);
+            margin-bottom: 6px;
+        }
+        .urgency .urg-sub {
+            font-size: 13px;
+            color: #666;
+        }
+        .urgency .urg-sub strong { color: #999; }
+
+        /* FINAL CTA */
+        .final-cta {
+            text-align: center;
+            padding: 56px 24px 80px;
+        }
+        .final-cta h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 10vw, 64px);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .final-cta h2 span {
+            background: linear-gradient(90deg, var(--orange), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .final-cta p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #1a1a1a;
+            padding: 24px;
+            text-align: center;
+            color: #333;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        footer a { color: #444; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="logo">Knife<span>Hit</span></div>
+        <div class="badge">🔴 ao vivo</div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="eyebrow">💸 Pix na hora</div>
+        <h1>
+            <span class="line1">JOGA.</span>
+            <span class="line2">ACERTA. SACA.</span>
+        </h1>
+        <p class="sub">Arremessa facas, acerta os alvos e <strong>converte em Pix</strong>. Simples assim.</p>
+        <div class="knife-wrap">
+            <span class="knife-emoji">🔪</span>
+            <div class="glow-ring"></div>
+        </div>
+    </section>
+
+    <!-- CTA PRINCIPAL -->
+    <div class="cta-wrap">
+        <a href="index.html" class="cta-btn">JOGAR AGORA</a>
+        <p class="cta-sub"><span>Entrada a partir de R$ 2,00</span></p>
+    </div>
+
+    <!-- SOCIAL PROOF STRIP -->
+    <div class="proof-strip">
+        <div class="proof-item">
+            <div class="num">14.8K</div>
+            <div class="label">jogadores hoje</div>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+            <div class="num">R$312K</div>
+            <div class="label">pagos este mês</div>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+            <div class="num">97%</div>
+            <div class="label">saque aprovado</div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section">
+        <div class="section-label">como funciona</div>
+        <div class="section-title">3 PASSOS</div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                    <h3>Escolhe sua entrada</h3>
+                    <p>A partir de R$ 2,00. Quanto maior a entrada, maior o prêmio disponível.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                    <h3>Arremessa as facas</h3>
+                    <p>Acerta o alvo sem bater nas facas já cravadas. Reflexo e timing valem tudo.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                    <h3>Pix cai na hora</h3>
+                    <p>Ganhou? Solicita o saque e recebe no Pix em até 5 minutos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRÊMIOS -->
+    <div class="section">
+        <div class="section-label">prêmios</div>
+        <div class="section-title">QUANTO VOCÊ LEVA</div>
+        <div class="prizes-grid">
+            <div class="prize-card highlight">
+                <div class="prize-badge">jackpot</div>
+                <div class="prize-icon">💰</div>
+                <div class="prize-val">R$ 500</div>
+                <div class="prize-label">Prêmio máximo por rodada</div>
+            </div>
+            <div class="prize-card">
+                <div class="prize-icon">🎯</div>
+                <div class="prize-val">2x</div>
+                <div class="prize-label">Multiplicador base</div>
+            </div>
+            <div class="prize-card">
+                <div class="prize-icon">🪙</div>
+                <div class="prize-val">+50%</div>
+                <div class="prize-label">Bônus moeda dourada</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEPOIMENTOS -->
+    <div class="section">
+        <div class="section-label">quem já jogou</div>
+        <div class="section-title">TAVA DUVIDANDO</div>
+        <div class="testimonials">
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <div class="text">"Entrei com R$ 5, zerei três fases seguidas e saquei R$ 47. Caiu em 3 minutos no Pix."</div>
+                <div class="author">
+                    <div class="avatar">MR</div>
+                    <div>
+                        <div class="name">@matheus_rj</div>
+                        <div class="pix-confirm">✅ saque confirmado</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <div class="text">"Achei que era mais um golpe. Joguei R$ 2 de teste, ganhei, saiu o Pix. Agora jogo todo dia."</div>
+                <div class="author">
+                    <div class="avatar">CP</div>
+                    <div>
+                        <div class="name">@carol_p</div>
+                        <div class="pix-confirm">✅ saque confirmado</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <div class="text">"O jogo vicia demais. Simples, rápido, e o dinheiro cai de verdade."</div>
+                <div class="author">
+                    <div class="avatar">LS</div>
+                    <div>
+                        <div class="name">@lucas_sp</div>
+                        <div class="pix-confirm">✅ saque confirmado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- URGÊNCIA -->
+    <div class="urgency">
+        <div class="urg-title">⚡ Vagas limitadas agora</div>
+        <div class="urg-sub">Só <strong>38 jogadores</strong> podem entrar nessa rodada. Já tem <strong>312 na fila.</strong></div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="final-cta">
+        <h2>PRONTO PRA<br><span>CRAVAR?</span></h2>
+        <p>Cada faca conta. Cada acerto vira Pix.</p>
+        <a href="index.html" class="cta-btn">JOGAR AGORA</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        Knife Hit &copy; 2026 &nbsp;·&nbsp; Pagamento via Pix &nbsp;·&nbsp; Suporte 24h<br>
+        <a href="#">Termos</a> &nbsp;·&nbsp; <a href="#">Privacidade</a>
+    </footer>
+
+    <script>
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var ref = params.get('ref');
+            if (ref) {
+                document.querySelectorAll('a').forEach(function(link) {
+                    try {
+                        var url = new URL(link.href, window.location.origin);
+                        url.searchParams.set('ref', ref);
+                        link.href = url.toString();
+                    } catch(e) {}
+                });
+                localStorage.setItem('knifehit_ref', ref);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Database (dados sensíveis de usuários)
+backend/knifehit.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.venv/
+venv/
+
+# Node
+node_modules/
+pixel-agents/webview-ui/node_modules/
+pixel-agents/server/node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Hermes/Claude internals
+.hermes/
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+
+# Pixel Agents (git submodule, nao integrado ao projeto principal)
+pixel-agents/
